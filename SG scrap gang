@@ -1,0 +1,118 @@
+SG | SCRAP GANG — BDScript 2 (BDFD)
+ﻛﻞ ﻗﺴﻢ = أﻣﺮ ﻣﺴﺘﻘﻞ. اﻧﺴﺦ اﻟﻜﻮد ﻓﻲ أﻣﺮ ﺟﺪﯾﺪ ﺑﺎﻟﻨﻮع اﻟﻤﻜﺘﻮب
+=====================================================
+ّﻟﮭﺎ ﻟﻮ ﺗﻐﯿﺮت( IDs
+:اﻟﻤﺴﺘﺨﺪﻣﺔ )ﻋﺪ
+ﻛﺎﺗﯿﺠﻮري اﻟﺘﺬاﻛﺮ : 1569044967110746152 -
+رول اﻹدارة : 1568953833076293872 -
+=====================================================
+أﻣﺮ: ﻟﻮﺣﺔ اﻟﺘﺬاﻛﺮ )1
+Trigger: !panel (Type: Command)
+=====================================================
+]ھﺬا اﻷﻣﺮ ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+]ﻧﻈﺎم اﻟﺘﺬاﻛﺮ — title[ SG | Scrap Gang$
+].اﺧﺘﺮ ﻧﻮع اﻟﺘﺬﻛﺮة ﻣﻦ اﻟﻘﺎﺋﻤﺔ ﺑﺎﻷﺳﻔﻞ وﺳﯿﺘﻢ ﻓﺘﺢ روم ﺧﺎص ﻟﻚ[description$
+$color[#ff8c00]
+$footer[Scrap Gang Support]
+]اﺧﺘﺮ ﻧﻮع اﻟﺘﺬﻛﺮة;1;1;newSelectMenu[ticket_menu$
+$addSelectMenuOption[دﻋﻢ ﻓﻨﻲ;support;ﻣﺸﻜﻠﺔ أو اﺳﺘﻔﺴﺎر;false; ]
+$addSelectMenuOption[ﺷﻜﻮى;complaint;ﺗﻘﺪﯾﻢ ﺷﻜﻮى;false; ]
+$addSelectMenuOption[ﻃﻠﺐ إدارة;admin;ﻃﻠﺐ اﻟﺘﻮاﺻﻞ ﻣﻊ إداري;false; ]
+$deleteCommand
+=====================================================
+ﻓﺘﺢ اﻟﺘﺬﻛﺮة )2
+Trigger: ticket_menu (Type: Interaction)
+=====================================================
+]ﺗﺬﻛﺮة ﺟﺪﯾﺪة [title$
+$description[ً أھﻼ <@$authorID>
+**selectMenuValues$** :ﻧﻮع اﻟﺘﺬﻛﺮة
+].اﻛﺘﺐ ﻃﻠﺒﻚ واﻧﺘﻈﺮ اﻹدارة، ﻻ ﺗﻤﻨﺸﻦ ﺑﺪون ﺳﺒﺐ
+$color[#ff8c00]
+$addButton[yes;claim_btn;اﺳﺘﻼم اﻟﺘﺬﻛﺮة;success;false; ]
+$addButton[no;close_btn;إﻏﻼق اﻟﺘﺬﻛﺮة;danger;false; ]
+$newTicket[ticket-$random[1000;9999];<@&1568953833076293872>
+]ﻣﺎ ﻗﺪرت أﻓﺘﺢ اﻟﺘﺬﻛﺮة ;authorID>;1569044967110746152;true$@<
+$interactionReply[ ﺗﻢ ﻓﺘﺢ ﺗﺬﻛﺮﺗﻚ;true]
+=====================================================
+اﺳﺘﻼم اﻟﺘﺬﻛﺮة )زر( )3
+Trigger: claim_btn (Type: Interaction)
+=====================================================
+]اﻻﺳﺘﻼم ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$description[ ﺗﻢ اﺳﺘﻼم اﻟﺘﺬﻛﺮة ﺑﻮاﺳﻄﺔ <@$authorID>]
+$color[Green]
+$interactionReply[]
+=====================================================
+إﻏﻼق اﻟﺘﺬﻛﺮة )زر( )4
+Trigger: close_btn (Type: Interaction)
+=====================================================
+]اﻹﻏﻼق ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+...ﺳﯿﺘﻢ ﺣﺬف اﻟﺘﺬﻛﺮة ﺑﻌﺪ 5 ﺛﻮاﻧﻲ [description$
+]>authorID$@< :أﻏﻠﻘﮭﺎ
+$color[Red]
+$interactionReply[]
+$wait[5s]
+$deleteChannels[$channelID]
+=====================================================
+إﻏﻼق ﺑﺎﻷﻣﺮ )5
+Trigger: !close (Type: Command)
+=====================================================
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+ھﺬا اﻷﻣﺮ ﯾﺸﺘﻐﻞ داﺧﻞ اﻟﺬاﻛﺮ ;onlyIf[$checkContains[$]...ﺳﯿﺘﻢ ﺣﺬف اed]
+ ﺛﻮاﻧﻲ$wait[5s]
+$deleteChannels[$channelID]
+=====================================================
+اﺳﺘﻼم ﺑﺎﻷﻣﺮ )6
+Trigger: !claim (Type: Command)
+=====================================================
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+ھﺬا اﻷﻣﺮ ﯾﺸﺘﻐﻞ داﺧﻞ اﻟﺬاﻛﺮ ;onlyIf[$checkContains[$reen]
+ﺗﻢ اﺳﺘﻼم اﻟﺘﺬﻛﺮة ﺑﻮاﺳﻄﺔ <@$authorID>]
+=====================================================
+اﻷواﻣﺮ اﻹدارﯾﺔ
+=====================================================
+Trigger: !ban --- ﺣﻈﺮ ---
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+]اﻟﺴﺒﺐ ban @user! :ﻣﻨﺸﻦ اﻟﺸﺨﺺ ;=!]1[onlyIf[$mentioned$
+$ban[$guildID;$mentioned[1];$replaceText[$message;<@$mentioned[1]>;;1]]
+$description[ ﺗﻢ ﺣﻈﺮ <@$mentioned[1]>]
+$color[Red]
+Trigger: !kick --- ﻃﺮد ---
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$onlyIf[$mentioned[1]!=; ﻣﻨﺸﻦ اﻟﺸﺨﺺ: !kick @user]
+$kick[$guildID;$mentioned[1];ﻃﺮد ﺑﻮاﺳﻄﺔ $username]
+$description[ ﺗﻢ ﻃﺮد <@$mentioned[1]>]
+$color[Orange]
+Trigger: !timeout --- ﻣﯿﻮت )ﺗﺎﯾﻢ أوت( ---
+timeout @user 10m! :اﻻﺳﺘﺨﺪام
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$onlyIf[$mentioned[1]!=; اﻻﺳﺘﺨﺪام: !timeout @user 10m]
+$timeoutUser[$guildID;$mentioned[1];$message[2]]
+$description[ ﺗﻢ إﻋﻄﺎء <@$mentioned[1]> ﺗﺎﯾﻢ أوت ﻟﻤﺪة $message[2]]
+$color[Yellow]
+Trigger: !untimeout --- ﻓﻚ اﻟﻤﯿﻮت ---
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$onlyIf[$mentioned[1]!=; اﻻﺳﺘﺨﺪام: !untimeout @user]
+$removeTimeout[$guildID;$mentioned[1]]
+$description[ ﺗﻢ ﻓﻚ اﻟﺘﺎﯾﻢ أوت ﻋﻦ <@$mentioned[1]>]
+$color[Green]
+Trigger: !clear --- ﻣﺴﺢ رﺳﺎﺋﻞ ---
+20 clear! :اﻻﺳﺘﺨﺪام
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$onlyIf[$isNumber[$message[1]]==true; اﻛﺘﺐ رﻗﻢ: !clear 20]
+$clear[$message[1]]
+Trigger: !lock --- ﻗﻔﻞ اﻟﺮوم ---
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$modifyChannelPerms[$channelID;$guildID;-sendmessages]
+]ﺗﻢ ﻗﻔﻞ اﻟﺮوم [description$
+$color[Red]
+Trigger: !unlock --- ﻓﺘﺢ اﻟﺮوم ---
+]ﻟﻺدارة ﻓﻘﻂ ;1568953833076293872[onlyForRoles$
+$modifyChannelPerms[$channelID;$guildID;+sendmessages]
+]ﺗﻢ ﻓﺘﺢ اﻟﺮوم [description$
+$color[Green]
+=====================================================
+:ﻣﻼﺣﻈﺎت
+؛ ﻟﻮ ﻃﻠﻊ ﺧﻄﺄBDFD أﺳﻤﺎء ﺑﻌﺾ اﻟﺪوال ﻣﻤﻜﻦ ﺗﺨﺘﻠﻒ ﺷﻮي ﺣﺴﺐ ﻧﺴﺨﺔ ﺗﻄﺒﯿﻖ -
+ّﻦ اﺑﻌﺜﮫ ﻟﻲ وأﻋﺪﻟﮫ ﻟﻚ
+.ﻓﻲ ﺳﻄﺮ ﻣﻌﯿ
+.ﺗﺄﻛﺪ أن اﻟﺒﻮت ﻋﻨﺪه ﺻﻼﺣﯿﺎت: إدارة اﻟﻘﻨﻮات، ﺣﻈﺮ، ﻃﺮد، ﺗﺎﯾﻢ أوت، ﺣﺬف رﺳﺎﺋﻞ -
